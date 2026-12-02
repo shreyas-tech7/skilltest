@@ -6,7 +6,8 @@ skilltrial (repo `skilltest`) is pytest for Agent Skills. It lints `SKILL.md` fi
 
 ## Status
 
-See PROGRESS.md and feature_list.json. Branch `claude/build-skilltest`.
+Maintain. Finished portfolio piece. v0.1.0-rc1 is merged to `main`, the repo is public and CI is green.
+See PROGRESS.md and feature_list.json for the feature list.
 
 ## Stack
 
@@ -46,3 +47,9 @@ superpowers test-driven-development, systematic-debugging, verification-before-c
 ## Do not read
 
 `.venv/`, `logs/`, `docs/build/BUILD_PROMPT.md` (only on resume, for the brief), `examples/flawed/` (generated).
+
+## Next work
+
+- Tag v0.1.0-rc1 and publish to PyPI if wanted (owner steps in docs/HUMAN_STEPS.md).
+- Run the LLM selector in record mode once with a free-tier key (record.yml, manual).
+- Major dependency updates, if any appear, in their own PR.

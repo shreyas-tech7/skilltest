@@ -225,6 +225,16 @@ repos:
         args: ["skills"]
 ```
 
+## Status, tests and upkeep
+
+- **Status:** finished portfolio piece, in maintenance. CI runs on every push and pull request.
+- **Test:** `./init.sh` installs, runs ruff and every test offline. `.venv/bin/skilltrial readme --check` confirms the README tables match the results files.
+- **Deploy:** nothing to host. People install the tool from the repo or use the GitHub Action. Owner steps for PyPI are in [docs/HUMAN_STEPS.md](docs/HUMAN_STEPS.md).
+- **Env vars:** only record mode of the LLM selector reads `GROQ_API_KEY`. Names are in [.env.example](.env.example).
+- **Folders:** `src/skilltrial/` (package), `tests/`, `examples/`, `results/`, `scripts/`, `docs/`, `evals/`.
+- **Known issues:** see [Limits](#limits) below and [BLOCKERS.md](BLOCKERS.md).
+- **For agents and maintainers:** [AGENTS.md](AGENTS.md), [RUNBOOK.md](RUNBOOK.md), [SCOPE.md](SCOPE.md).
+
 ## Limits
 
 - The prompts are synthetic and written by the same build that wrote the skills. Real users phrase things in ways these prompts do not cover.

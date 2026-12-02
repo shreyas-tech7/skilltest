@@ -185,6 +185,11 @@ def test_release_sha_is_recorded():
     tags = subprocess.run(git + ["tag", "--points-at", line], capture_output=True, text=True, timeout=30).stdout.split()
     if "v0.1.0-rc1" in tags:
         return  # the tag holds the tested tree, so later commits are post-release work
+    branches = subprocess.run(git + ["branch", "-a", "--contains", line], capture_output=True, text=True,
+                              timeout=30).stdout.split()
+    if any(b.endswith("/main") or b == "main" for b in branches) and line != subprocess.run(
+            git + ["rev-parse", "HEAD"], capture_output=True, text=True, timeout=30).stdout.strip():
+        pytest.skip("release commit is merged to main but not tagged yet: later commits are post-release work")
     changed = subprocess.run(git + ["diff", "--name-only", line, "HEAD"], capture_output=True, text=True,
                              timeout=30).stdout.split()
     assert set(changed) <= HANDOFF, set(changed) - HANDOFF

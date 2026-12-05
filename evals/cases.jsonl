@@ -1,0 +1,9 @@
+{"id": "lint-name-missing", "kind": "lint", "input": {"path": "examples/flawed/SKL003"}, "expected": {"rule": "SKL003", "severity": "error"}}
+{"id": "lint-name-uppercase-underscore", "kind": "lint", "input": {"path": "examples/flawed/SKL005"}, "expected": {"rule": "SKL005", "severity": "error"}}
+{"id": "lint-description-empty", "kind": "lint", "input": {"path": "examples/flawed/SKL009"}, "expected": {"rule": "SKL009", "severity": "error"}}
+{"id": "lint-body-too-long", "kind": "lint", "input": {"path": "examples/flawed/SKL101"}, "expected": {"rule": "SKL101", "severity": "warning"}}
+{"id": "lint-referenced-file-missing", "kind": "lint", "input": {"path": "examples/flawed/SKL203"}, "expected": {"rule": "SKL203", "severity": "warning"}}
+{"id": "lint-clean-skill", "kind": "lint", "input": {"path": "examples/skills/csv-cleanup"}, "expected": {"rule": null, "severity": null}}
+{"id": "trigger-csv-dedupe", "kind": "trigger", "input": {"prompt": "Remove the exact duplicate lines from customers.csv"}, "expected": {"skill": "csv-cleanup"}}
+{"id": "trigger-regex-email", "kind": "trigger", "input": {"prompt": "Write a regular expression to pull every email address out of this text"}, "expected": {"skill": "regex-builder"}}
+{"id": "trigger-csv-negative", "kind": "trigger", "input": {"prompt": "What does CSV stand for?"}, "expected": {"skill_not": "csv-cleanup"}}

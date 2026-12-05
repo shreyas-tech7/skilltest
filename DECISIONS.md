@@ -1,6 +1,19 @@
 # Decisions
 
 One line per choice: the options and the reason.
+New entries use the numbered format, newest on top, right after the --- line.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR.
+- Why: Every repo gets the same agent rules (AGENTS.md), a runbook, a scope file for model calls, line-ending rules and a secret scan in CI. Agents and the owner find the same things in the same place.
+- Options we skipped: Leave the repo as it was (no shared rules, no secret scan in CI). Rewrite the README by hand (it would break the generated tables and the README tests).
+- Undo cost: low. Revert the merge commit.
+
+## Earlier choices (2026-11-20 build)
 
 - 2026-11-20 Name: picked `skilltrial` for the package and the command. `skilltest` is free on PyPI but taken on npm by a package that calls itself "The testing framework for Agent Skills" (version 0.10.0), so it fails the section 4 rule. `skilltrial` answered 404 on PyPI and npm, and a web search found no known GitHub project with that name. The repo keeps the name `skilltest` until Shreyas renames it (docs/HUMAN_STEPS.md).
 - 2026-11-20 Spec source: agentskills.io answered 403 through the proxy, so the spec came from raw.githubusercontent.com (agentskills/agentskills main, docs/specification.mdx, fetched 2026-11-20, sha256 in docs/SPEC.md).
